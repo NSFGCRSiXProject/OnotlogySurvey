@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Si-X Convergence Ontology — Task Input Survey</title>
+<meta name="claude:search" content="Single-page survey form for the Si-X GCR convergence ontology project. Task teams fill in classes, instances, properties, relationships, data quality rules, and cross-task handoffs. AI instructions are embedded at the top for AI-assisted completion. University of Maryland Task 8 ontology input form.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* ── Tokens ── */
+:root {
+  --red: #E03A3E;
+  --gold: #FFD200;
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --border: #DDD8CE;
+  --text: #1C1A17;
+  --muted: #6B6560;
+  --focus: #E03A3E;
+  --radius: 8px;
+  --max: 860px;
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ── Reset & base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', Arial, sans-serif;
+  font-size: 16px; line-height: 1.6; padding-bottom: 80px; }
+h1, h2, h3, h4, summary { font-family: 'Space Grotesk', Arial, sans-serif; }
+a { color: var(--red); }
+
+/* ── Layout ── */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+/* ── Page header ── */
+.page-header {
+  background: #0D1B2E; color: #F0EEE9; padding: 36px 24px 32px;
+  border-bottom: 4px solid var(--red);
+}
+.page-header .wrap { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.page-header h1 { font-size: 26px; font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
+.page-header .sub { font-size: 14px; color: #8BAEC0; }
+.umd-badge { font-size: 12px; font-weight: 600; letter-spacing: .08em;
+  color: var(--gold); border: 1px solid var(--gold); border-radius: 4px;
+  padding: 4px 10px; white-space: nowrap; flex-shrink: 0; margin-top: 4px; }
+
+/* ── TOC nav ── */
+.toc { background: #FFFFFF; border-bottom: 1px solid var(--border);
+  padding: 12px 24px; position: sticky; top: 0; z-index: 10; }
+.toc .wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.toc a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none;
+  padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border);
+  transition: all .15s; white-space: nowrap; }
+.toc a:hover { border-color: var(--red); color: var(--red); }
+.toc-label { font-size: 12px; color: var(--muted); font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
+
+/* ── AI instructions box ── */
+.ai-box { background: #0D1B2E; color: #F0EEE9; border-radius: var(--radius);
+  margin: 28px auto; max-width: var(--max); padding: 0 24px; }
+.ai-box details { padding: 0; }
+.ai-box summary {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 15px; font-weight: 600; padding: 18px 0;
+  cursor: pointer; list-style: none; display: flex;
+  align-items: center; gap: 10px; color: var(--gold);
+  user-select: none;
+}
+.ai-box summary::-webkit-details-marker { display: none; }
+.ai-box summary .arrow { transition: transform .2s; display: inline-block; color: var(--gold); }
+.ai-box details[open] summary .arrow { transform: rotate(90deg); }
+.ai-box summary .badge { font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; background: var(--gold); color: #0D1B2E;
+  padding: 2px 8px; border-radius: 3px; }
+.ai-instructions { padding: 0 0 24px; }
+.ai-instructions p { font-size: 14px; color: #BDD4E0; line-height: 1.6; margin-bottom: 10px; }
+.ai-sec { margin-top: 20px; }
+.ai-sec h4 { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--gold); border-top: 1px solid #1E3A54; padding-top: 16px; margin-bottom: 8px; }
+.ai-sec p { font-size: 13px; color: #9CBDCE; margin-bottom: 6px; }
+.human-note { font-size: 13px; color: #8BAEC0; font-style: italic; padding: 10px 0 4px; }
+
+/* ── Form sections ── */
+.survey-section { background: var(--surface); border-radius: var(--radius);
+  border: 1px solid var(--border); margin: 20px auto;
+  max-width: var(--max); padding: 32px 36px; }
+.survey-section:first-of-type { margin-top: 28px; }
+.section-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+.section-num { font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 14px; font-weight: 700; color: #FFFFFF;
+  background: var(--red); border-radius: 50%;
+  width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px; }
+.section-title { font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.2; }
+.section-desc { font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+/* ── Questions ── */
+.q { margin-bottom: 24px; }
+.q:last-child { margin-bottom: 0; }
+.q label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.q .hint { font-size: 13px; color: var(--muted); margin-bottom: 8px; line-height: 1.5; }
+.q .example { font-size: 12px; color: var(--muted); background: var(--bg);
+  border-left: 3px solid var(--border); padding: 8px 12px; border-radius: 0 4px 4px 0;
+  margin-bottom: 10px; font-family: monospace; white-space: pre-wrap; line-height: 1.5; }
+.q input[type=text], .q textarea {
+  width: 100%; border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 10px 14px; font-size: 14px; font-family: 'Inter', Arial, sans-serif;
+  color: var(--text); background: #FDFCF9; resize: vertical;
+  transition: border-color .15s;
+}
+.q input[type=text]:focus, .q textarea:focus {
+  outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(224,58,62,.1);
+}
+.q.required label::after { content: ' *'; color: var(--red); }
+
+/* ── Checkbox grid ── */
+.cb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.cb-item { display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: 6px; border: 1.5px solid var(--border);
+  cursor: pointer; transition: border-color .15s; background: #FDFCF9; }
+.cb-item:hover { border-color: var(--red); }
+.cb-item input { margin-top: 2px; accent-color: var(--red); flex-shrink: 0; cursor: pointer; }
+.cb-item span { font-size: 13px; line-height: 1.4; }
+.cb-group-label { font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); margin: 16px 0 6px;
+  grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 12px; }
+.cb-group-label:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+
+/* ── Actions ── */
+.actions { max-width: var(--max); margin: 32px auto; padding: 0 24px;
+  display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn-primary { background: var(--red); color: #fff; border: none; border-radius: var(--radius);
+  padding: 14px 32px; font-size: 15px; font-weight: 600; cursor: pointer;
+  font-family: 'Space Grotesk', Arial, sans-serif; transition: background .15s; }
+.btn-primary:hover { background: #C42D30; }
+.btn-secondary { background: transparent; color: var(--red); border: 2px solid var(--red);
+  border-radius: var(--radius); padding: 12px 24px; font-size: 14px; font-weight: 600;
+  cursor: pointer; font-family: 'Space Grotesk', Arial, sans-serif; transition: all .15s; }
+.btn-secondary:hover { background: var(--red); color: #fff; }
+.actions-note { font-size: 13px; color: var(--muted); }
+
+/* ── Modal ── */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5);
+  z-index: 100; align-items: center; justify-content: center; padding: 24px; }
+.modal-overlay.open { display: flex; }
+.modal { background: #fff; border-radius: 12px; max-width: 760px; width: 100%;
+  max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; }
+.modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; }
+.modal-header h3 { font-size: 17px; font-weight: 700; }
+.modal-close { background: none; border: none; font-size: 22px; cursor: pointer;
+  color: var(--muted); padding: 0 4px; line-height: 1; }
+.modal-body { padding: 20px 24px; overflow-y: auto; flex: 1; }
+.modal-output { width: 100%; min-height: 320px; border: 1.5px solid var(--border);
+  border-radius: 6px; padding: 14px; font-size: 13px; font-family: monospace;
+  line-height: 1.6; resize: vertical; color: var(--text); background: var(--bg); }
+.modal-footer { padding: 16px 24px; border-top: 1px solid var(--border);
+  display: flex; gap: 10px; }
+.copy-note { font-size: 12px; color: var(--muted); align-self: center; margin-left: auto; }
+</style>
+</head>
+<body>
+
+<!-- ── Page header ── -->
+<div class="page-header">
+  <div class="wrap">
+    <div>
+      <h1>Si-X Convergence Ontology — Task Input Survey</h1>
+      <div class="sub">Task 8 · Fan (UMD) &amp; Beverley (UBuffalo) · v0.6 · NSF GCR #2617769</div>
+    </div>
+    <div class="umd-badge">UMD Task 8</div>
+  </div>
+</div>
+
+<!-- ── Section jump nav ── -->
+<nav class="toc">
+  <div class="wrap">
+    <span class="toc-label">Jump to</span>
+    <a href="#s1">§1 Info</a>
+    <a href="#s2">§2 Classes</a>
+    <a href="#s3">§3 Instances</a>
+    <a href="#s4">§4 Properties</a>
+    <a href="#s5">§5 Relationships</a>
+    <a href="#s6">§6 Data Quality</a>
+    <a href="#s7">§7 Copilot Qs</a>
+    <a href="#s8">§8 Handoffs</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     AI INSTRUCTIONS — collapsed for humans, full text in source
+     AI: open this block and read all instructions before you begin
+     ══════════════════════════════════════════════════════════ -->
+<div class="ai-box">
+  <details>
+    <summary>
+      <span class="arrow">▶</span>
+      🤖 AI Assistant Instructions
+      <span class="badge">Read before drafting</span>
+    </summary>
+    <div class="ai-instructions">
+      <p class="human-note">Humans: this block is for your AI assistant. Click the arrow above to collapse it, then scroll down to fill in the survey.</p>
+
+      <p>You are an AI assistant helping a researcher complete this ontology survey for the Si-X GCR project. Your task is to draft answers for all 8 sections based on your memory of the project, then present them to the human researcher one section at a time for review and correction. Do not submit until all sections are approved.</p>
+
+      <div class="ai-sec">
+        <h4>§1 — Your Information</h4>
+        <p>Ask the human for their name and Task number if you do not already know them (e.g. "M. van Hoek, Task 2").</p>
+      </div>
+
+      <div class="ai-sec">
+        <h4>§2 — Classes of Interest</h4>
+        <p>Review your project memory. Identify every distinct TYPE or CATEGORY of thing in this Task's research — not individual items, but the groups they belong to. From the checkbox list, check all classes that apply. Then, in the free-text field, propose additional domain-specific classes not in the list. For each additional class: ClassName | Definition (one sentence distinguishing it from similar classes). Include only classes that appear repeatedly under a recognisable name and have a consistent set of properties.</p>
+      </div>
+
+      <div class="ai-sec">
+        <h4>§3 — Key Instances</h4>
+        <p>List every specific, named, individual thing this Task has produced, used, or formally discussed. Include: named compounds/materials with lot IDs; specific enzyme variants or constructs with version names; substrate lots with characterisation data; sequence records with accession numbers; named computational models; control materials; retracted or superseded items (list both, note the relationship). Format — one per line: Instance name | Class | Aliases | Key identifying details (IDs, accessions, lot numbers, source, provenance)</p>
+      </div>
+
+      <div class="ai-sec">
+        <h4>§4 — Important Properties</h4>
+        <p>Part A: For each class, what properties should every instance carry? Consider: identity and provenance, physical/chemical characterisation, functional readouts, context needed to interpret results, and links to other instances. Format: Class | Property name | Value type (number/text/category/yes-no) | Required or Optional | Example value</p>
+        <p>Part B: Which properties, if missing, make a record uninterpretable or incomparable? Focus on properties whose absence has caused or could cause confusion in this project or in the literature. Plain language is fine.</p>
+      </div>
+
+      <div class="ai-sec">
+        <h4>§5 — Relationships &amp; Processes</h4>
+        <p>Enumerate every meaningful connection between instances and classes. Include: physical/chemical reactions; biological processes (expression, purification, synthesis); information relationships ("sequence encodes protein", "claim supersedes earlier claim"); negative/null results; cross-task handoffs. Format per entry (separate entries with a blank line): Name: [name] / Participants: Entity | Role (reactant, product, catalyst, substrate, cofactor, template, inhibitor, host, negative control, subject, object…) / Conditions: [pH, temp, buffer, duration; or — for info relationships] / Output: [what is produced or concluded; or —]. A Task active for one year should have 8–20 entries.</p>
+      </div>
+
+      <div class="ai-sec">
+        <h4>§6 — Data Quality Rules</h4>
+        <p>Identify 2–5 cases where data can be seriously misread because a contextual detail is missing. Look for: numbers without denominator or normalisation basis; positions in ambiguous numbering frames; names used for more than one thing; measurements that cannot be compared because a condition is not standardised; negative results that need explicit recording. For each case write: "If you only see [incomplete datum], without knowing [missing context], you might wrongly conclude [incorrect inference]. The correct interpretation requires [what must be recorded]." Name the specific error if it actually occurred.</p>
+      </div>
+
+      <div class="ai-sec">
+        <h4>§7 — Copilot Questions</h4>
+        <p>Generate 3–5 questions a knowledge graph copilot must answer correctly to be useful for this Task. Good questions: require integrating information across multiple instances or processes; correspond to decisions the team has actually had to make; involve tracking provenance, quality, or history; would help another Task assess whether a deliverable meets acceptance criteria. Write each in plain language, exactly as a team member would ask it.</p>
+      </div>
+
+      <div class="ai-sec">
+        <h4>§8 — Cross-Task Handoffs</h4>
+        <p>Review all deliverables and dependencies between this Task and others — in both directions. For outputs: Deliverable | Receiving Task | Minimum required information for acceptance. For inputs: Input | Sending Task | What we require before we can use it. Also note: any object this Task produces with no agreed structured format; any naming convention, unit, or classification used inconsistently across tasks; any handoff that was delayed or rejected because information was missing.</p>
+      </div>
+
+      <div class="ai-sec">
+        <h4>How to present your draft</h4>
+        <p>Draft all 8 sections, then present them to the human one section at a time. Wait for their review and correction before moving to the next. After all sections are approved, the human can click "Export Answers" at the bottom of the page to copy the final formatted response.</p>
+      </div>
+    </div>
+  </details>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SURVEY FORM
+     ══════════════════════════════════════════════════════════ -->
+<form id="survey" onsubmit="return false;">
+
+  <!-- §1 Your Information -->
+  <div class="survey-section" id="s1">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Your Information</div>
+      </div>
+    </div>
+    <div class="q required">
+      <label for="name">Your name and Task number</label>
+      <input type="text" id="name" placeholder='e.g. "M. van Hoek, Task 2"'>
+    </div>
+  </div>
+
+  <!-- §2 Classes -->
+  <div class="survey-section" id="s2">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">Classes of Interest</div>
+        <div class="section-desc">A class is a category of things that share the same kind of identity — not a specific sample, but the type it belongs to. Check all that apply, then propose new ones below.</div>
+      </div>
+    </div>
+    <div class="q">
+      <label>Which of the following classes appear in your Task's work?</label>
+      <div class="cb-grid">
+        <div class="cb-group-label">Minerals &amp; geological materials</div>
+        <label class="cb-item"><input type="checkbox" name="class" value="Silicate mineral"><span>Silicate mineral <em>(quartz, feldspar, olivine, zeolite)</em></span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Non-silicate mineral"><span>Non-silicate mineral <em>(calcite, hematite, apatite)</em></span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Amorphous silica"><span>Amorphous silica <em>(fumed silica, biogenic opal, silica gel)</em></span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Dissolved silicon species"><span>Dissolved silicon species <em>(silicic acid, silicate ion, oligomers)</em></span></label>
+
+        <div class="cb-group-label">Industrial &amp; waste materials</div>
+        <label class="cb-item"><input type="checkbox" name="class" value="Industrial or waste feedstock"><span>Industrial / waste feedstock <em>(slag, fly ash, mine tailings, red mud)</em></span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Reaction product or by-product"><span>Reaction product / by-product <em>(recovered silica, leachate, precipitate)</em></span></label>
+
+        <div class="cb-group-label">Biomolecules</div>
+        <label class="cb-item"><input type="checkbox" name="class" value="Enzyme preparation"><span>Enzyme preparation <em>(silicase, silicatein, carbonic anhydrase)</em></span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Peptide or small biomolecule"><span>Peptide / small biomolecule <em>(R5, silaffin fragment, long-chain polyamine)</em></span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Nucleic acid or plasmid construct"><span>Nucleic acid / plasmid construct <em>(synthetic gene, expression vector)</em></span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Microbial strain or expression host"><span>Microbial strain / expression host <em>(E. coli BL21, yeast)</em></span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Surface-functionalized or composite material"><span>Surface-functionalized / composite material</span></label>
+
+        <div class="cb-group-label">Processes</div>
+        <label class="cb-item"><input type="checkbox" name="class" value="Mineral dissolution or weathering process"><span>Mineral dissolution / weathering process</span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Silica condensation or crystallization process"><span>Silica condensation / crystallization process</span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Enzymatic reaction"><span>Enzymatic reaction <em>(Si–O bond cleavage or formation)</em></span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Adsorption or surface-binding event"><span>Adsorption / surface-binding event</span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Biomolecule production process"><span>Biomolecule production process <em>(expression, synthesis, purification)</em></span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Downstream recovery or separation process"><span>Downstream recovery / separation process</span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Characterization or analytical measurement"><span>Characterization / analytical measurement</span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Computational prediction or simulation"><span>Computational prediction / simulation</span></label>
+
+        <div class="cb-group-label">Information &amp; records</div>
+        <label class="cb-item"><input type="checkbox" name="class" value="Measurement datum"><span>Measurement datum <em>(activity, rate, yield, concentration…)</em></span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Gene or protein sequence record"><span>Gene / protein sequence record</span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Structure prediction or computational model"><span>Structure prediction / computational model</span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Experimental condition or assay context"><span>Experimental condition / assay context</span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Scientific claim or assertion"><span>Scientific claim / assertion <em>(positive or negative result)</em></span></label>
+        <label class="cb-item"><input type="checkbox" name="class" value="Handoff record or quality-gate specification"><span>Handoff record / quality-gate specification</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <label for="new-classes">Propose additional classes not listed above</label>
+      <div class="hint">Format — one per line: <code>ClassName | Definition</code></div>
+      <div class="example">SilicaseOrtholog | A silicase-family enzyme from a non-model organism, identified by genomic mining rather than direct biochemical characterisation.</div>
+      <textarea id="new-classes" rows="5" placeholder="ClassName | Definition"></textarea>
+    </div>
+  </div>
+
+  <!-- §3 Key Instances -->
+  <div class="survey-section" id="s3">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">Key Instances</div>
+        <div class="section-desc">Specific, concrete things your Task works with — a particular mineral lot, enzyme variant, construct, measurement. Not types, but individual items with their own identifiers.</div>
+      </div>
+    </div>
+    <div class="q required">
+      <label for="instances">List your key instances (5–10 recommended)</label>
+      <div class="hint">Format — one per line: <code>Instance name | Class | Aliases | Brief description</code></div>
+      <div class="example">Sdo_SIA(96-379) | Enzyme preparation | silicase catalytic domain | 284-aa, Zn-dependent, GenBank DD298191, expressed in E. coli BL21(DE3)
+R5 peptide | Peptide | silaffin R5 | Synthetic diatom silaffin-derived peptide for silica condensation modulation
+Amorphous silica lot 2026-A | Amorphous silica | fumed silica 2026-A | BET surface area 200 m²/g</div>
+      <textarea id="instances" rows="10" placeholder="Instance name | Class | Aliases | Brief description"></textarea>
+    </div>
+  </div>
+
+  <!-- §4 Important Properties -->
+  <div class="survey-section" id="s4">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">Important Properties</div>
+        <div class="section-desc">The attributes every instance of a class should carry — defined at the class level, populated at the instance level.</div>
+      </div>
+    </div>
+    <div class="q required">
+      <label for="props-a">(A) List important properties for each class — one per line</label>
+      <div class="hint">Format: <code>Class | Property name | Value type | Required or Optional | Example value</code><br>Value types: number / text / category / yes-no</div>
+      <div class="example">Silicate mineral | crystal_class | category (cubic/tetragonal/hexagonal/amorphous) | required | hexagonal
+Amorphous silica | specific_surface_area | number (m²/g, BET) | required | 200
+Enzyme preparation | metal_loading | number (mol Zn per mol protein) | required | 0.9
+Measurement datum | unit | text | required | mol Si per mol enzyme per second</div>
+      <textarea id="props-a" rows="10" placeholder="Class | Property name | Value type | Required or Optional | Example value"></textarea>
+    </div>
+    <div class="q">
+      <label for="props-b">(B) Which properties, if missing, make a record uninterpretable or incomparable?</label>
+      <div class="hint">Plain language. One case per line.</div>
+      <textarea id="props-b" rows="5" placeholder="e.g. If metal loading is not recorded for an enzyme preparation, its activity value cannot be compared — zinc content varies between lots."></textarea>
+    </div>
+  </div>
+
+  <!-- §5 Relationships & Processes -->
+  <div class="survey-section" id="s5">
+    <div class="section-head">
+      <div class="section-num">5</div>
+      <div>
+        <div class="section-title">Relationships &amp; Processes</div>
+        <div class="section-desc">How the instances in your domain connect — from a simple two-entity relationship ("enzyme dissolves silica") to a multi-participant process. Use as many entries as you need.</div>
+      </div>
+    </div>
+    <div class="q required">
+      <label for="relations">One entry per block, blocks separated by a blank line</label>
+      <div class="hint">For each entry: <code>Name / Participants (Entity | Role) / Conditions / Output</code></div>
+      <div class="example">Name: Silica dissolution assay
+Participants: Sdo_SIA(96-379) | catalyst; Amorphous silica lot 2026-A | substrate; Zn²⁺ | cofactor; Heat-denatured enzyme | negative control
+Conditions: pH 7.5, 25°C, 50 mM HEPES, 1 mM ZnCl₂, 1 mg/mL silica, 2 h
+Output: Monomeric silicic acid (mol Si per mol enzyme per second)
+
+Name: Encoded by  (information relationship)
+Participants: Sdo_SIA protein | subject; GenBank DD298191 | gene record
+Conditions: —
+Output: —</div>
+      <textarea id="relations" rows="14" placeholder="Name: ...&#10;Participants: Entity | Role; Entity | Role&#10;Conditions: ...&#10;Output: ..."></textarea>
+    </div>
+  </div>
+
+  <!-- §6 Data Quality Rules -->
+  <div class="survey-section" id="s6">
+    <div class="section-head">
+      <div class="section-num">6</div>
+      <div>
+        <div class="section-title">Data Quality Rules</div>
+        <div class="section-desc">Cases where data looks complete but is ambiguous without context that is often left out. Your answers become automatic quality checks — records that fail them will be flagged at graph ingestion.</div>
+      </div>
+    </div>
+    <div class="q">
+      <label for="quality">Describe 1–3 cases where missing context leads to wrong conclusions</label>
+      <div class="hint">Format: <em>"If you only see ___, without knowing ___, you might wrongly conclude ___."</em></div>
+      <div class="example">If you only see "65% sequence identity", without knowing whether the denominator is the aligned segment or the full 379-residue reference, you might wrongly conclude the gene is an orthologue — but under the full-length denominator it's only 44%, reversing the conclusion entirely.</div>
+      <textarea id="quality" rows="8" placeholder='"If you only see ___, without knowing ___, you might wrongly conclude ___."'></textarea>
+    </div>
+    <div class="q">
+      <label for="quality-ref">Reference where this error occurred (optional)</label>
+      <input type="text" id="quality-ref" placeholder='Paper DOI, internal note, or "our own lab experience"'>
+    </div>
+  </div>
+
+  <!-- §7 Copilot Questions -->
+  <div class="survey-section" id="s7">
+    <div class="section-head">
+      <div class="section-num">7</div>
+      <div>
+        <div class="section-title">Copilot Questions</div>
+        <div class="section-desc">Questions the Si-X LLM copilot must answer correctly from your Task's data. These become acceptance tests — a correctly built ontology should return the right answer to each one.</div>
+      </div>
+    </div>
+    <div class="q required">
+      <label for="copilot">List 2–3 questions your team would ask the copilot</label>
+      <div class="hint">Write each as the team member would actually ask it. Good questions require integrating data across multiple instances or processes.</div>
+      <div class="example">Which purified lots have been delivered to Task 3, with what metal loading, and which were assayed above pH 9?
+Which module function claims have been falsified, by which controls, and which records do they supersede?</div>
+      <textarea id="copilot" rows="6" placeholder="One question per line"></textarea>
+    </div>
+  </div>
+
+  <!-- §8 Cross-Task Handoffs -->
+  <div class="survey-section" id="s8">
+    <div class="section-head">
+      <div class="section-num">8</div>
+      <div>
+        <div class="section-title">Cross-Task Handoffs</div>
+        <div class="section-desc">What your Task delivers and receives — and the minimum information a deliverable must carry before the receiving Task can use it.</div>
+      </div>
+    </div>
+    <div class="q">
+      <label for="outputs">What does your Task deliver to other Tasks? (outputs)</label>
+      <div class="hint">Format: <code>Deliverable | Receiving Task | Minimum required information</code></div>
+      <div class="example">Enzyme preparation lot | Task 3 | lot ID; purity ≥ 90%; metal loading; baseline activity with assay context; storage conditions
+Mineral dissolution rate | Task 7 | rate value with unit; substrate BET surface area; full assay context</div>
+      <textarea id="outputs" rows="6" placeholder="Deliverable | Receiving Task | Minimum required information"></textarea>
+    </div>
+    <div class="q">
+      <label for="inputs">What does your Task receive from other Tasks? (inputs)</label>
+      <div class="hint">Format: <code>Input | Sending Task | What you require before you can use it</code></div>
+      <textarea id="inputs" rows="5" placeholder="Input | Sending Task | What we require before we can use it"></textarea>
+    </div>
+    <div class="q">
+      <label for="open-issues">Open questions or issues for the ontology team (optional)</label>
+      <textarea id="open-issues" rows="4" placeholder="Anything you are unsure how to represent, or decisions you want Task 8 to resolve."></textarea>
+    </div>
+  </div>
+
+</form>
+
+<!-- ── Actions ── -->
+<div class="actions">
+  <button class="btn-primary" onclick="exportAnswers()">Export Answers ↓</button>
+  <button class="btn-secondary" onclick="clearForm()">Clear All</button>
+  <span class="actions-note">Your answers are not sent anywhere — click Export to copy the formatted response.</span>
+</div>
+
+<!-- ── Export Modal ── -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Formatted Answers</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <textarea class="modal-output" id="modal-output" readonly></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="copyOutput()">Copy to Clipboard</button>
+      <button class="btn-secondary" onclick="downloadOutput()">Download .txt</button>
+      <span class="copy-note" id="copy-note"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+function getChecked() {
+  return Array.from(document.querySelectorAll('input[name="class"]:checked'))
+    .map(el => el.value).join('\n  ');
+}
+
+function val(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function exportAnswers() {
+  const checked = getChecked();
+  const out = [
+    '═══════════════════════════════════════════════════',
+    'SI-X CONVERGENCE ONTOLOGY — TASK INPUT SURVEY',
+    'Exported: ' + new Date().toLocaleString(),
+    '═══════════════════════════════════════════════════',
+    '',
+    '§1 YOUR INFORMATION',
+    '───────────────────',
+    val('name') || '(not filled)',
+    '',
+    '§2 CLASSES OF INTEREST',
+    '───────────────────────',
+    'Checked classes:',
+    checked ? '  ' + checked : '  (none checked)',
+    '',
+    'Additional classes proposed:',
+    val('new-classes') || '  (none)',
+    '',
+    '§3 KEY INSTANCES',
+    '─────────────────',
+    val('instances') || '(not filled)',
+    '',
+    '§4 IMPORTANT PROPERTIES',
+    '────────────────────────',
+    '(A) Class-level properties:',
+    val('props-a') || '(not filled)',
+    '',
+    '(B) Critical properties (if missing → uninterpretable):',
+    val('props-b') || '(none provided)',
+    '',
+    '§5 RELATIONSHIPS & PROCESSES',
+    '─────────────────────────────',
+    val('relations') || '(not filled)',
+    '',
+    '§6 DATA QUALITY RULES',
+    '──────────────────────',
+    val('quality') || '(none provided)',
+    '',
+    'Reference: ' + (val('quality-ref') || '—'),
+    '',
+    '§7 COPILOT QUESTIONS',
+    '─────────────────────',
+    val('copilot') || '(not filled)',
+    '',
+    '§8 CROSS-TASK HANDOFFS',
+    '───────────────────────',
+    'Outputs:',
+    val('outputs') || '(none provided)',
+    '',
+    'Inputs:',
+    val('inputs') || '(none provided)',
+    '',
+    'Open issues for ontology team:',
+    val('open-issues') || '(none)',
+    '',
+    '═══════════════════════════════════════════════════',
+    'End of survey response',
+    '═══════════════════════════════════════════════════'
+  ].join('\n');
+
+  document.getElementById('modal-output').value = out;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+function copyOutput() {
+  const ta = document.getElementById('modal-output');
+  try {
+    navigator.clipboard.writeText(ta.value).then(() => {
+      document.getElementById('copy-note').textContent = '✓ Copied!';
+      setTimeout(() => document.getElementById('copy-note').textContent = '', 2500);
+    });
+  } catch(e) {
+    ta.select();
+    document.execCommand('copy');
+    document.getElementById('copy-note').textContent = '✓ Copied!';
+    setTimeout(() => document.getElementById('copy-note').textContent = '', 2500);
+  }
+}
+
+function downloadOutput() {
+  const text = document.getElementById('modal-output').value;
+  const name = (val('name') || 'task').replace(/[^a-z0-9]/gi, '_').toLowerCase();
+  const blob = new Blob([text], {type: 'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'six_survey_' + name + '.txt';
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+function clearForm() {
+  if (!confirm('Clear all answers?')) return;
+  document.getElementById('survey').reset();
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+</body>
+</html>
