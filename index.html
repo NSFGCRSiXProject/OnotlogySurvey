@@ -205,6 +205,62 @@ a { color: var(--red); }
       <p>You are an AI assistant helping a researcher complete this ontology survey for the Si-X GCR project. Your task is to draft answers for all 8 sections based on your memory of the project, then present them to the human researcher one section at a time for review and correction. Do not submit until all sections are approved.</p>
 
       <div class="ai-sec">
+        <h4>▸ PROJECT SCOPE &amp; SHARED VOCABULARY — read this first</h4>
+        <p><strong>Project:</strong> NSF GCR Si-X — Collaborative Research on Si-X-Converged BioGeoChemistry toward Si-X Materials (Awards #2617769, #2617773). The project studies how biological, geological, and engineered systems can be understood together through silicon chemistry, targeting critical mineral recovery, sustainable materials, and understanding of Earth's Si cycle. All entity classes, instances, and relationships you propose must be grounded in this domain.</p>
+
+        <p><strong>8 Tasks:</strong><br>
+        Task 1 — Computational modelling of Si–O chemistry (DFT, MD simulation)<br>
+        Task 2 — Biomolecule synthesis &amp; genetic engineering (silicase enzyme, silaffin peptides, expression systems)<br>
+        Task 3 — Geochemistry &amp; substrate characterisation (Si-bearing minerals, industrial feedstocks, dissolution)<br>
+        Task 4 — Process engineering &amp; critical mineral recovery from waste streams<br>
+        Task 5–6 — Application and validation<br>
+        Task 7 — Techno-economic analysis (cost per cycle, yield, scalability)<br>
+        Task 8 — Ontology &amp; Knowledge Graph (this survey)</p>
+
+        <p><strong>Si-X domain classification axis</strong> — every material or substrate must carry one of these four values:<br>
+        <em>geogenic</em> (naturally occurring geological); <em>biogenic</em> (produced by living organisms); <em>anthropogenic</em> (industrial or manufactured); <em>technogenic</em> (engineered or waste-derived)</p>
+
+        <p><strong>Confirmed entity classes across the project</strong> (from shared proposal; use these as your starting vocabulary before proposing new ones):<br>
+        — Silicate mineral (quartz, feldspar, olivine, zeolite)<br>
+        — Non-silicate mineral (calcite, hematite, apatite)<br>
+        — Amorphous silica (fumed silica, biogenic opal, silica gel)<br>
+        — Dissolved silicon species (silicic acid, silicate ion, oligomers)<br>
+        — Industrial / waste feedstock (slag, fly ash, red mud, mine tailings, coal ash)<br>
+        — Reaction product or by-product (recovered silica, leachate, precipitate)<br>
+        — Enzyme preparation (silicase, silicatein, alpha-carbonic anhydrase)<br>
+        — Silaffin peptide fragment (R1–R7 series; R5 = silaffin fragment + RRIL)<br>
+        — Long-chain polyamine (LCPA and synthetic analogues)<br>
+        — Silica-binding peptide (Si-tag)<br>
+        — Engineered protein scaffold (recombinant scaffold presenting functional modules)<br>
+        — Nucleic acid / plasmid construct (synthetic gene, expression vector)<br>
+        — Microbial strain / expression host (E. coli BL21, yeast)<br>
+        — Measurement datum (activity, rate, yield, concentration, recovery fraction)<br>
+        — Assay context / experimental condition (pH, temperature, buffer, substrate, analytical method)<br>
+        — Gene or protein sequence record (database entry or project-minted translation)<br>
+        — Structure prediction / computational model<br>
+        — Scientific claim or assertion (positive or negative result, with controls)<br>
+        — Handoff record / quality-gate specification</p>
+
+        <p><strong>Known seed instances</strong> (already in the shared ontology; use standard names exactly):<br>
+        — Sdo_SIA / Sdo_SIA(96-379): alpha-CA silicase, 379 aa full-length / 284 aa catalytic domain, GenBank DD298191 (patent cDNA)<br>
+        — H6T-Sdo_SIA(96-379): His6-thrombin-tagged form, expressed in E. coli BL21(DE3) from pET-28a(+)<br>
+        — R1–R7 peptides: silaffin fragment series from diatom silaffin protein; R5 = silaffin fragment + 4 aa (RRIL)<br>
+        — Crystalline silica; Amorphous silica; Sodium hydroxide solution</p>
+
+        <p><strong>Known relationships</strong> (already established; prefer these before proposing new predicates):<br>
+        — dissolvesIn: [Substance] dissolves in [Substance/medium]<br>
+        — encodedBy: [protein record] encoded by [gene record]<br>
+        — hasAssayContext: [measurement datum] has assay context [AssayContext]<br>
+        — catalyzes: [enzyme preparation] catalyzes [reaction or transformation]<br>
+        — expressed_in: [preparation] expressed in [host strain]<br>
+        — carries_insert: [plasmid construct] carries insert [gene record]<br>
+        — supersedes / is_superseded_by: [record] supersedes [earlier record]<br>
+        — satisfies_handoff_specification: [preparation] satisfies [acceptance criteria]</p>
+
+        <p><strong>Scope constraint:</strong> Every class, instance, property, and relationship you propose must be relevant to silicon biogeochemistry within the Si-X project. Do not propose entities or relationships outside this domain. When in doubt, ground your answer in one of the 8 Tasks listed above.</p>
+      </div>
+
+      <div class="ai-sec">
         <h4>§1 — Your Information</h4>
         <p>Ask the human for their name and Task number if you do not already know them (e.g. "M. van Hoek, Task 2").</p>
       </div>
